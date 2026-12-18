@@ -5,6 +5,9 @@
  */
 package first.robot;
 
+import first.robot.mechanisms.Feeder;
+import first.robot.mechanisms.IntakeLauncher;
+import org.wpilib.command3.Scheduler;
 import org.wpilib.framework.OpModeRobot;
 
 /**
@@ -20,8 +23,22 @@ public class Robot extends OpModeRobot {
    * This function is run when the robot is first started up and should be used for any
    * initialization code.
    */
+  public final IntakeLauncher intakeLauncher = new IntakeLauncher();
+
+  public final Feeder feeder = new Feeder();
+
   public Robot() {}
 
   @Override
-  public void simulationPeriodic() {}
+  public void robotPeriodic() {
+    Scheduler.getDefault().run();
+    feeder.periodic();
+    intakeLauncher.periodic();
+  }
+
+  @Override
+  public void simulationPeriodic() {
+    feeder.periodic();
+    intakeLauncher.periodic();
+  }
 }
