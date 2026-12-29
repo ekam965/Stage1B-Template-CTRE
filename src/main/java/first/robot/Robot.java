@@ -5,6 +5,7 @@
  */
 package first.robot;
 
+import first.robot.mechanisms.Drivetrain;
 import first.robot.mechanisms.Feeder;
 import first.robot.mechanisms.IntakeLauncher;
 import org.wpilib.command3.Scheduler;
@@ -23,6 +24,8 @@ public class Robot extends OpModeRobot {
    * This function is run when the robot is first started up and should be used for any
    * initialization code.
    */
+  public final Drivetrain drivetrain = new Drivetrain();
+
   public final IntakeLauncher intakeLauncher = new IntakeLauncher();
 
   public final Feeder feeder = new Feeder();
@@ -34,6 +37,7 @@ public class Robot extends OpModeRobot {
     Scheduler.getDefault().run();
     feeder.periodic();
     intakeLauncher.periodic();
+    drivetrain.periodic();
   }
 
   @Override

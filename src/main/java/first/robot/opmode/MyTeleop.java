@@ -28,6 +28,9 @@ public class MyTeleop extends PeriodicOpMode {
 
     xbox.a().whileTrue(robot.intakeLauncher.outtake());
     xbox.a().whileTrue(robot.feeder.outtake());
+
+    robot.drivetrain.setDefaultCommand(
+        robot.drivetrain.arcadeDrive(() -> xbox.getLeftY(), () -> xbox.getRightX()));
   }
 
   @Override
