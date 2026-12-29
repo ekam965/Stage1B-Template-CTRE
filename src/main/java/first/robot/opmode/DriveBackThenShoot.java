@@ -1,11 +1,15 @@
 package first.robot.opmode;
 
+import static org.wpilib.units.Units.Seconds;
+
 import first.robot.Robot;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Scheduler;
+import org.wpilib.opmode.Autonomous;
 import org.wpilib.opmode.PeriodicOpMode;
 
-class DriveBackThenShoot extends PeriodicOpMode {
+@Autonomous
+public class DriveBackThenShoot extends PeriodicOpMode {
   private final Robot robot;
 
   public DriveBackThenShoot(Robot robot) {
@@ -15,7 +19,8 @@ class DriveBackThenShoot extends PeriodicOpMode {
   public Command autoCommand() {
     return Command.noRequirements(
             coroutine -> {
-              coroutine.await(robot.drivetrain.arcadeDrive(() -> -0.2, () -> 0));
+              coroutine.await(
+                  robot.drivetrain.arcadeDrive(() -> -0.2, () -> 0).withTimeout(Seconds.of(2)));
               coroutine.awaitAll(robot.intakeLauncher.shoot(), robot.feeder.feed());
             })
         .named("Drive Back Then Shoot");
@@ -24,7 +29,5 @@ class DriveBackThenShoot extends PeriodicOpMode {
   @Override
   public void start() {
     Scheduler.getDefault().schedule(autoCommand());
-    Scheduler.getDefault().schedule(robot.intakeLauncher.shoot());
-    Scheduler.getDefault().schedule(robot.feeder.feed());
   }
 }

@@ -11,6 +11,7 @@ import java.util.function.DoubleSupplier;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Mechanism;
 import org.wpilib.drive.DifferentialDrive;
+import org.wpilib.framework.RobotBase;
 import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.hardware.imu.OnboardIMU;
 
@@ -62,9 +63,7 @@ public class Drivetrain implements Mechanism {
   public Command idle() {
     return run(coroutine -> {
           while (true) {
-            leftLeader.setThrottle(0.0);
-            rightLeader.setThrottle(0.0);
-
+            differentialDrive.arcadeDrive(0.0, 0.0);
             coroutine.yield();
           }
         })
@@ -72,6 +71,8 @@ public class Drivetrain implements Mechanism {
   }
 
   public void periodic() {
-    drivetrainSim.periodic();
+    if (RobotBase.isSimulation()) {
+      drivetrainSim.periodic();
+    }
   }
 }

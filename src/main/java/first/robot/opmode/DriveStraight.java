@@ -4,9 +4,11 @@ import static org.wpilib.units.Units.Seconds;
 
 import first.robot.Robot;
 import org.wpilib.command3.Scheduler;
+import org.wpilib.opmode.Autonomous;
 import org.wpilib.opmode.PeriodicOpMode;
 
-class DriveStraight extends PeriodicOpMode {
+@Autonomous
+public class DriveStraight extends PeriodicOpMode {
   private final Robot robot;
 
   public DriveStraight(Robot robot) {
@@ -16,6 +18,6 @@ class DriveStraight extends PeriodicOpMode {
   @Override
   public void start() {
     Scheduler.getDefault()
-        .schedule(robot.drivetrain.arcadeDrive(() -> 0.5, () -> 0).withTimeout(Seconds.of(4)));
+        .schedule(robot.drivetrain.arcadeDrive(() -> 0.5, () -> 0.0).withTimeout(Seconds.of(4)));
   }
 }

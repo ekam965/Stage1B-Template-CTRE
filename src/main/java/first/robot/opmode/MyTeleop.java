@@ -20,17 +20,14 @@ public class MyTeleop extends PeriodicOpMode {
 
     this.robot = robot;
 
-    xbox.leftBumper().whileTrue(robot.intakeLauncher.intake());
-    xbox.leftBumper().whileTrue(robot.feeder.intake());
+    xbox.leftBumper().whileTrue(robot.intakeLauncher.intake()).whileTrue(robot.feeder.intake());
 
-    xbox.rightBumper().whileTrue(robot.intakeLauncher.shoot());
-    xbox.rightBumper().whileTrue(robot.feeder.feed());
+    xbox.rightBumper().whileTrue(robot.intakeLauncher.shoot()).whileTrue(robot.feeder.feed());
 
-    xbox.a().whileTrue(robot.intakeLauncher.outtake());
-    xbox.a().whileTrue(robot.feeder.outtake());
+    xbox.a().whileTrue(robot.intakeLauncher.outtake()).whileTrue(robot.feeder.outtake());
 
     robot.drivetrain.setDefaultCommand(
-        robot.drivetrain.arcadeDrive(() -> xbox.getLeftY(), () -> xbox.getRightX()));
+        robot.drivetrain.arcadeDrive(() -> -xbox.getLeftY(), () -> xbox.getRightX()));
   }
 
   @Override

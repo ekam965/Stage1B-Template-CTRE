@@ -8,6 +8,7 @@ package first.robot;
 import first.robot.mechanisms.Drivetrain;
 import first.robot.mechanisms.Feeder;
 import first.robot.mechanisms.IntakeLauncher;
+import first.robot.simulation.FuelSim;
 import org.wpilib.command3.Scheduler;
 import org.wpilib.framework.OpModeRobot;
 
@@ -27,7 +28,6 @@ public class Robot extends OpModeRobot {
   public final Drivetrain drivetrain = new Drivetrain();
 
   public final IntakeLauncher intakeLauncher = new IntakeLauncher();
-
   public final Feeder feeder = new Feeder();
 
   public Robot() {}
@@ -38,11 +38,6 @@ public class Robot extends OpModeRobot {
     feeder.periodic();
     intakeLauncher.periodic();
     drivetrain.periodic();
-  }
-
-  @Override
-  public void simulationPeriodic() {
-    feeder.periodic();
-    intakeLauncher.periodic();
+    FuelSim.periodic();
   }
 }
